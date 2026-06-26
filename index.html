@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Changg Nguyễn — Portfolio Preview v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F5F0E6;
+    --bg-raised: #FFFFFF;
+    --ink: #241F1A;
+    --ink-dim: #8A8275;
+    --line: #DCD3C0;
+    --accent: #E8512F;
+    --accent-soft: #E8512F1A;
+    --accent2: #5B86A8;
+    --accent2-soft: #5B86A81A;
+    --zest: #E8512F;
+    --serif: 'Fraunces', serif;
+    --sans: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg); color:var(--ink); font-family:var(--sans);
+    line-height:1.5; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none;}
+
+  .grain{
+    position:fixed; inset:0; pointer-events:none; z-index:1; opacity:.025; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ===== HEADER ===== */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 48px; backdrop-filter:blur(10px);
+    background:linear-gradient(to bottom, rgba(245,240,230,.92), rgba(245,240,230,0));
+  }
+  .logo{font-family:var(--serif); font-weight:600; font-size:20px; letter-spacing:.02em;}
+  .logo span{color:var(--accent);}
+  nav{display:flex; gap:36px; align-items:center;}
+  nav a{
+    font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--ink-dim); position:relative; padding:4px 0; transition:color .25s;
+  }
+  nav a:hover{color:var(--ink);}
+  nav a::after{
+    content:''; position:absolute; left:0; bottom:0; width:0; height:1px; background:var(--accent);
+    transition:width .25s;
+  }
+  nav a:hover::after{width:100%;}
+  .lang-toggle{
+    font-family:var(--mono); font-size:12px; letter-spacing:.05em; color:var(--ink-dim);
+    border:1px solid var(--line); border-radius:20px; padding:6px 4px; display:flex; gap:2px;
+  }
+  .lang-toggle button{
+    font-family:var(--mono); font-size:11px; padding:4px 10px; border-radius:16px; border:none;
+    background:transparent; color:var(--ink-dim); cursor:pointer; transition:all .2s;
+  }
+  .lang-toggle button.active{background:var(--accent); color:#FFFFFF;}
+
+  /* ===== HERO ===== */
+  .hero{
+    min-height:100vh; display:flex; flex-direction:column; justify-content:center;
+    padding:140px 48px 80px; position:relative; overflow:hidden;
+  }
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; letter-spacing:.15em; text-transform:uppercase;
+    color:var(--accent); margin-bottom:18px; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:''; width:28px; height:1px; background:var(--accent);}
+  h1.hero-title{
+    font-family:var(--serif); font-weight:600; font-size:clamp(48px,9vw,128px);
+    line-height:.95; letter-spacing:-.02em; max-width:1000px; color:var(--ink);
+  }
+  h1.hero-title em{font-style:italic; color:var(--accent); font-weight:500;}
+  .hero-sub{
+    margin-top:28px; max-width:560px; font-size:18px; color:var(--ink-dim); font-weight:400;
+  }
+  .hero-meta{
+    margin-top:48px; display:flex; gap:48px; flex-wrap:wrap;
+  }
+  .hero-meta div{font-family:var(--mono); font-size:12px; color:var(--ink-dim); letter-spacing:.04em;}
+  .hero-meta strong{display:block; font-family:var(--sans); color:var(--ink); font-size:15px; font-weight:600; margin-top:4px;}
+
+  /* ===== FILMSTRIP CARDS ===== */
+  .reel-label{
+    font-family:var(--mono); font-size:12px; letter-spacing:.15em; text-transform:uppercase;
+    color:var(--ink-dim); margin:90px 48px 24px; display:flex; align-items:center; gap:14px;
+  }
+  .reel-label::after{content:''; flex:1; height:1px; background:var(--line);}
+  .filmstrip-row{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:18px; padding:0 48px 110px;
+  }
+  .frame{
+    position:relative; background:var(--bg-raised); border:1px solid var(--line);
+    aspect-ratio:3/4; padding:14px 14px 18px; cursor:pointer;
+    transition:transform .35s cubic-bezier(.16,1,.3,1), border-color .35s, box-shadow .35s;
+    box-shadow:0 1px 3px rgba(36,31,26,.04);
+  }
+  .frame:hover{transform:translateY(-8px); border-color:var(--accent); box-shadow:0 16px 32px rgba(36,31,26,.10);}
+  .sprockets{
+    position:absolute; top:0; bottom:0; width:14px; display:flex; flex-direction:column;
+    justify-content:space-around; padding:10px 0;
+  }
+  .sprockets.left{left:0;} .sprockets.right{right:0;}
+  .sprockets div{width:6px; height:9px; background:var(--bg); border-radius:2px; margin:0 auto;}
+  .frame-inner{
+    height:100%; display:flex; flex-direction:column; justify-content:flex-end;
+    margin:0 18px; position:relative;
+  }
+  .frame-visual{
+    position:absolute; inset:0; bottom:64px; background:
+      linear-gradient(135deg, var(--accent-soft), transparent 60%),
+      repeating-linear-gradient(45deg, #EFE9DA 0, #EFE9DA 2px, transparent 2px, transparent 10px);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .frame-visual svg{width:34px; height:34px; opacity:.6;}
+  .frame-tag{
+    font-family:var(--mono); font-size:10px; color:var(--accent); letter-spacing:.08em; margin-bottom:6px;
+  }
+  .frame-title{font-family:var(--serif); font-size:19px; font-weight:600; line-height:1.15; color:var(--ink);}
+  .frame-role{font-size:12px; color:var(--ink-dim); margin-top:4px;}
+
+  /* ===== SECTION GENERIC ===== */
+  section.block{padding:120px 48px; border-top:1px solid var(--line); position:relative;}
+  .block-head{display:flex; align-items:baseline; gap:18px; margin-bottom:56px;}
+  .block-num{font-family:var(--mono); font-size:13px; color:var(--accent);}
+  .block-num.alt{color:var(--accent2);}
+  .block-title{font-family:var(--serif); font-size:clamp(32px,5vw,56px); font-weight:600; color:var(--ink);}
+  .block-desc{font-size:15px; color:var(--ink-dim); max-width:520px; margin-top:-36px; margin-bottom:48px;}
+
+  /* ===== TIMELINE ===== */
+  .timeline{max-width:880px;}
+  .tl-item{
+    display:grid; grid-template-columns:120px 1fr auto; gap:24px; align-items:baseline;
+    padding:22px 0; border-bottom:1px solid var(--line); cursor:pointer;
+    transition:padding-left .3s, border-color .3s, opacity .6s ease, transform .6s ease;
+    opacity:0; transform:translateY(20px); /* trạng thái ban đầu cho hiệu ứng reveal-on-scroll */
+  }
+  .tl-item.in-view{opacity:1; transform:translateY(0);}
+  .tl-item:hover{padding-left:14px; border-color:var(--accent);}
+  .tl-item.alt:hover{border-color:var(--accent2);}
+  .tl-date{font-family:var(--mono); font-size:12px; color:var(--ink-dim);}
+  .tl-main .tl-org{font-family:var(--serif); font-size:24px; font-weight:600; color:var(--ink);}
+  .tl-main .tl-role{font-size:13px; color:var(--accent); margin-top:2px; font-family:var(--mono); letter-spacing:.03em;}
+  .tl-main .tl-role.alt{color:var(--accent2);}
+  .tl-arrow{font-family:var(--mono); color:var(--ink-dim); transition:transform .3s, color .3s;}
+  .tl-item:hover .tl-arrow{color:var(--accent); transform:translateX(4px);}
+  .tl-item.alt:hover .tl-arrow{color:var(--accent2);}
+
+  .tl-detail{
+    max-height:0; overflow:hidden; transition:max-height .45s ease;
+    border-bottom:1px solid var(--line);
+  }
+  .tl-detail.open{max-height:620px;}
+  .tl-detail-inner{padding:8px 0 40px;}
+  .tl-detail-inner ul{list-style:none; margin:18px 0; max-width:600px;}
+  .tl-detail-inner li{
+    font-size:14px; color:var(--ink-dim); padding-left:18px; position:relative; margin-bottom:8px;
+  }
+  .tl-detail-inner li::before{content:'~'; position:absolute; left:0; color:var(--accent);}
+  .tl-detail-inner.alt li::before{color:var(--accent2);}
+  .drive-link{
+    display:inline-flex; align-items:center; gap:8px; margin-top:18px; font-family:var(--mono);
+    font-size:12px; color:var(--accent); border-bottom:1px solid var(--accent); padding-bottom:2px;
+  }
+  .drive-link.alt{color:var(--accent2); border-color:var(--accent2);}
+
+  /* ===== REDESIGNED CAROUSEL ===== */
+  .carousel{position:relative; margin-top:24px;}
+  .carousel-track{
+    display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory;
+    padding-bottom:6px; scrollbar-width:none;
+  }
+  .carousel-track::-webkit-scrollbar{display:none;}
+  .carousel-slide{
+    flex:0 0 220px; scroll-snap-align:start; aspect-ratio:4/3;
+    background:linear-gradient(135deg, #EFE9DA, #E6DFCC);
+    border:1px solid var(--line); border-radius:10px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    font-family:var(--mono); font-size:11px; color:var(--ink-dim); letter-spacing:.05em;
+    position:relative; overflow:hidden; cursor:pointer;
+    transform-origin:center center;
+    transition:transform .25s ease, opacity .25s ease; /* mượt khi scale to/nhỏ theo vị trí scroll */
+    will-change:transform, opacity;
+  }
+  .carousel-slide:active{transform:scale(.96) !important;} /* phản hồi nhẹ khi nhấn, trước khi lightbox mở */
+  .carousel-slide::before{
+    content:''; position:absolute; inset:0;
+    background:repeating-linear-gradient(45deg, rgba(36,31,26,.025) 0, rgba(36,31,26,.025) 1px, transparent 1px, transparent 9px);
+  }
+  .carousel-slide svg{width:26px; height:26px; opacity:.4; margin-bottom:8px;}
+  .carousel-nav{
+    display:flex; gap:8px; margin-top:14px; align-items:center; justify-content:space-between;
+  }
+  .carousel-dots{display:flex; gap:6px;}
+  .carousel-dots span{
+    width:5px; height:5px; border-radius:50%; background:var(--line); transition:background .2s, width .2s;
+  }
+  .carousel-dots span.active{background:var(--accent); width:16px; border-radius:3px;}
+  .carousel-dots span.active.alt{background:var(--accent2);}
+  .carousel-btns{display:flex; gap:8px;}
+  .carousel-btn{
+    width:32px; height:32px; border-radius:50%; border:1px solid var(--line); background:var(--bg-raised);
+    display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all .2s;
+    font-family:var(--mono); font-size:14px; color:var(--ink);
+  }
+  .carousel-btn:hover{border-color:var(--accent); color:var(--accent); background:var(--accent-soft);}
+  .carousel-btn.alt:hover{border-color:var(--accent2); color:var(--accent2); background:var(--accent2-soft);}
+  .carousel-btn:disabled{opacity:.3; cursor:default;}
+
+  /* ===== CONTACT ===== */
+  .contact-block{text-align:left;}
+  .contact-title{font-family:var(--serif); font-size:clamp(40px,7vw,84px); font-weight:600; max-width:760px; color:var(--ink);}
+  .contact-title em{color:var(--accent); font-style:italic;}
+  .contact-row{display:flex; gap:44px; margin-top:56px; flex-wrap:wrap; align-items:center;}
+  .contact-row a{
+    font-family:var(--mono); font-size:14px; border-bottom:1px solid var(--line); padding-bottom:6px;
+    display:inline-flex; align-items:center; gap:8px; transition:color .2s, border-color .2s;
+  }
+  .contact-row a:hover{border-color:var(--accent); color:var(--accent);}
+  .contact-row a svg{width:16px; height:16px;}
+
+  footer{padding:32px 48px; font-family:var(--mono); font-size:11px; color:var(--ink-dim); display:flex; justify-content:space-between;}
+
+  .note{
+    position:fixed; bottom:18px; right:18px; z-index:60; background:var(--ink); color:var(--bg);
+    font-family:var(--mono); font-size:11px; padding:10px 14px; max-width:230px; line-height:1.4;
+    border-radius:4px;
+  }
+
+  /* ===== SCROLL-REACTIVE BACKGROUND (AURORA ORBS) =====
+     - 3 khối gradient mờ, đặt position:fixed nên không choán layout, không tải ảnh -> nhẹ.
+     - JS sẽ cập nhật transform (di chuyển theo scroll, mỗi orb 1 tốc độ = hiệu ứng parallax có độ sâu)
+       và opacity (mờ/hiện theo từng section) thông qua các biến --y1/--y2/--y3 và --op1/--op2/--op3.
+     - Đặt TRƯỚC .grain trong DOM + không z-index dương -> luôn nằm dưới mọi nội dung chữ/ảnh. */
+  .bg-fx{
+    position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none;
+  }
+  .orb{
+    position:absolute; border-radius:50%; filter:blur(70px);
+    will-change:transform, opacity; /* báo trước cho browser tối ưu layer, tránh giật khi scroll */
+    transition:opacity .6s ease; /* mờ/hiện êm khi đổi section; transform update mỗi frame nên không cần transition */
+  }
+  .orb-1{
+    width:560px; height:560px; left:-120px; top:-80px;
+    background:radial-gradient(circle, var(--accent) 0%, transparent 70%);
+    opacity:var(--op1, .35);
+    transform:translate3d(0, var(--y1, 0px), 0);
+  }
+  .orb-2{
+    width:620px; height:620px; right:-160px; top:30vh;
+    background:radial-gradient(circle, var(--accent2) 0%, transparent 70%);
+    opacity:var(--op2, .25);
+    transform:translate3d(0, var(--y2, 0px), 0);
+  }
+  .orb-3{
+    width:420px; height:420px; left:30vw; top:120vh;
+    background:radial-gradient(circle, var(--accent) 0%, transparent 70%);
+    opacity:var(--op3, .2);
+    transform:translate3d(0, var(--y3, 0px), 0);
+  }
+  /* Orb chỉ nên ở mức 15-35% opacity vì nền sáng (#F5F0E6) -> để quá đậm sẽ làm chữ khó đọc */
+
+  /* Header: trong suốt hoàn toàn ở đầu trang, hiện dần nền + blur khi cuộn xuống (toggle bằng JS qua class .scrolled) */
+  header{ transition:background .35s ease, border-color .35s ease; border-bottom:1px solid transparent; }
+  header.scrolled{
+    background:linear-gradient(to bottom, rgba(245,240,230,.9), rgba(245,240,230,.55));
+    border-bottom-color:var(--line);
+  }
+
+  /* ===== EFFECT A — BEST EXPERIENCE (sau About me) =====
+     Trước đây dùng position:sticky để tạo hiệu ứng "tầng chồng tầng" với Hero.
+     Sau khi đổi layout, Best Experience không còn ghép cặp với Hero nữa, mà card ảnh
+     (aspect-ratio 3/4) lại cao hơn 100vh -> sticky height cố định làm card bị TRÀN ra ngoài
+     khung và đè/chồng lên Experience phía dưới (đây chính là lỗi nền bạn gặp).
+     -> Bỏ sticky, trả về section cuộn bình thường như các section khác để dứt điểm lỗi. */
+  .stack-reel{
+    padding:120px 0; background:#EFE9DA; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  }
+  .stack-reel .reel-label{margin-top:0;}
+
+  /* ===== EFFECT B — REVEAL KHI LƯỚT ĐẾN =====
+     Mặc định mờ + lệch xuống nhẹ. JS gắn class .in-view qua IntersectionObserver khi phần tử
+     chạm viewport -> CSS transition kéo về đúng vị trí. Dùng cho 4 khung Best Experience
+     (qua wrapper .reveal-item) và từng dòng trong Experience/Project timeline (.tl-item). */
+  .reveal-item{
+    opacity:0; transform:translateY(26px);
+    transition:opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1);
+  }
+  .reveal-item.in-view{opacity:1; transform:translateY(0);}
+  .filmstrip-row .reveal-item:nth-child(2){transition-delay:.08s;}
+  .filmstrip-row .reveal-item:nth-child(3){transition-delay:.16s;}
+  .filmstrip-row .reveal-item:nth-child(4){transition-delay:.24s;}
+
+  /* ===== EFFECT C — PINNED HEADING (Experience & Project) =====
+     Cột trái (đề mục lớn) sticky trong phạm vi section cha; cột phải (timeline) cao hơn viewport
+     nên cuộn qua hết nội dung cột phải rồi section mới "thả" để trang tiếp tục cuộn —
+     đúng yêu cầu "đề mục giữ nguyên căn lề trái cho đến khi hết dự án". */
+  .pin-grid{display:grid; grid-template-columns:320px 1fr; gap:56px; align-items:start;}
+  .pin-left{position:sticky; top:130px;} /* top:130px để chừa khoảng trống dưới header fixed */
+  /* ===== ABOUT ME ===== */
+  .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:64px; max-width:1100px;}
+  .about-name{font-family:var(--serif); font-size:clamp(28px,4vw,40px); font-weight:600;}
+  .about-nick{font-family:var(--mono); font-size:12px; color:var(--accent); letter-spacing:.04em; margin-top:6px; margin-bottom:20px;}
+  .about-preface{font-size:14.5px; color:var(--ink-dim); line-height:1.7; max-width:520px;}
+  /* Video giới thiệu: giữ tỉ lệ 16:9 bằng padding-top trick, không cần JS, không bị méo khi co màn hình */
+  .about-video{
+    position:relative; width:100%; max-width:520px; aspect-ratio:16/9;
+    margin-top:24px; border-radius:10px; overflow:hidden; border:1px solid var(--line);
+    background:#000;
+  }
+  .about-video iframe{position:absolute; inset:0; width:100%; height:100%; border:0;}
+  .about-meta-row{display:flex; gap:40px; margin-top:28px; flex-wrap:wrap;}
+  .about-meta-row .lbl{display:block; font-family:var(--mono); font-size:11px; color:var(--ink-dim); text-transform:uppercase; letter-spacing:.06em; margin-bottom:4px;}
+  .about-meta-row div{font-size:14px; color:var(--ink);}
+  .about-skill-block{margin-top:32px;}
+  .skill-title{font-family:var(--mono); font-size:11px; color:var(--ink-dim); text-transform:uppercase; letter-spacing:.08em; margin-bottom:12px;}
+  .skill-tags{display:flex; flex-wrap:wrap; gap:8px;}
+  .skill-tags span{
+    font-size:12.5px; font-family:var(--mono); padding:6px 12px; border:1px solid var(--line);
+    border-radius:20px; color:var(--ink); background:var(--bg-raised);
+  }
+  .goal-list{list-style:none; max-width:480px;}
+  .goal-list li{font-size:13.5px; color:var(--ink-dim); padding-left:16px; position:relative; margin-bottom:8px; line-height:1.5;}
+  .goal-list li::before{content:'~'; position:absolute; left:0; color:var(--accent);}
+  .about-edu{display:flex; flex-direction:column; gap:24px;}
+  .edu-card, .cert-card{background:var(--bg-raised); border:1px solid var(--line); border-radius:10px; padding:28px;}
+  .edu-tag{font-family:var(--mono); font-size:11px; color:var(--accent2); letter-spacing:.06em; margin-bottom:8px;}
+  .edu-school{font-family:var(--serif); font-size:22px; font-weight:600;}
+  .edu-major{font-size:13px; color:var(--ink-dim); margin-top:6px;}
+  .edu-gpa{font-size:14px; margin-top:14px;}
+  .edu-strength{font-size:12.5px; color:var(--ink-dim); margin-top:6px;}
+  @media (max-width:760px){
+    .about-grid{grid-template-columns:1fr;}
+    .pin-grid{grid-template-columns:1fr;}
+    .pin-left{position:relative; top:auto; margin-bottom:32px;} /* mobile: bỏ pin, đọc tuần tự bình thường */
+  }
+
+  /* ===== LIGHTBOX (xem ảnh to khi click vào slide carousel) ===== */
+  .lightbox{
+    position:fixed; inset:0; z-index:200; background:rgba(36,31,26,.88);
+    display:none; align-items:center; justify-content:center; padding:40px;
+  }
+  .lightbox.open{display:flex;}
+  .lightbox-content{
+    max-width:min(90vw, 760px); max-height:85vh; aspect-ratio:4/3;
+    background:linear-gradient(135deg, #EFE9DA, #E6DFCC); border-radius:14px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    font-family:var(--mono); font-size:14px; color:var(--ink-dim); letter-spacing:.05em;
+    position:relative; overflow:hidden; width:100%;
+  }
+  .lightbox-content img{width:100%; height:100%; object-fit:cover;} /* phòng khi sau này thay svg bằng ảnh thật */
+  .lightbox-content svg{width:60px; height:60px; opacity:.4; margin-bottom:14px;}
+  .lightbox-close{
+    position:absolute; top:-44px; right:0; width:36px; height:36px; border-radius:50%;
+    background:var(--bg-raised); border:1px solid var(--line); display:flex; align-items:center; justify-content:center;
+    cursor:pointer; font-family:var(--mono); font-size:18px; color:var(--ink);
+  }
+  .lightbox-close:hover{border-color:var(--accent); color:var(--accent);}
+
+  /* ===== SONG NGỮ (EN mặc định / VI ẩn) =====
+     Mỗi đoạn text dịch được bọc trong 2 span .i18n-en / .i18n-vi nằm cạnh nhau trong DOM
+     (không dùng data-attribute để tránh phải escape HTML khi câu có <strong>).
+     Mặc định hiện EN, ẩn VI. Khi bấm nút VI, JS thêm class "lang-vi" vào <body> -> đảo ngược. */
+  .i18n-vi{display:none;}
+  body.lang-vi .i18n-en{display:none;}
+  body.lang-vi .i18n-vi{display:inline;}
+</style>
+</head>
+<body>
+<!-- Aurora background: 3 orb mờ, di chuyển parallax + đổi opacity theo scroll (xem JS cuối file) -->
+<div class="bg-fx">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+<div class="grain"></div>
+
+<div class="note">PREVIEW v2.7 — đã setup song ngữ EN/VI đầy đủ (EN mặc định), bấm nút EN/VI ở header để đổi toàn bộ nội dung.</div>
+
+<header>
+  <div class="logo">CHANGG<span>.</span></div>
+  <nav>
+    <a href="#about"><span class="i18n-en">About me</span><span class="i18n-vi">Giới thiệu</span></a>
+    <a href="#experience"><span class="i18n-en">Experience</span><span class="i18n-vi">Kinh nghiệm</span></a>
+    <a href="#project"><span class="i18n-en">Project</span><span class="i18n-vi">Dự án</span></a>
+    <a href="#contact"><span class="i18n-en">Contact</span><span class="i18n-vi">Liên hệ</span></a>
+  </nav>
+  <div class="lang-toggle">
+    <button class="active" id="lang-btn-en" onclick="setLang('en')">EN</button>
+    <button id="lang-btn-vi" onclick="setLang('vi')">VI</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">Content Creator · Ho Chi Minh City</div>
+  <h1 class="hero-title">Changg Nguyễn<br>tells stories,<br><em>frame by frame.</em></h1>
+  <p class="hero-sub"><span class="i18n-en">Full-stack content — from ideas and scripts to shooting and editing. 3 years producing cross-platform content &amp; short films.</span><span class="i18n-vi">Content full-stack — từ ý tưởng, kịch bản, đến quay dựng. 3 năm sản xuất nội dung đa nền tảng &amp; phim ngắn.</span></p>
+  <div class="hero-meta">
+    <div>SINCE<strong>2022</strong></div>
+    <div>PLATFORMS<strong>FB · TikTok · YouTube</strong></div>
+    <div>BASE<strong>Ho Chi Minh City</strong></div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ME ===== -->
+<section class="block" id="about">
+  <div class="block-head">
+    <span class="block-num">01</span>
+    <h2 class="block-title"><span class="i18n-en">About me</span><span class="i18n-vi">Giới thiệu</span></h2>
+  </div>
+  <p class="block-desc"><span class="i18n-en">A few words about me, my skills &amp; career goals.</span><span class="i18n-vi">Vài dòng về mình, năng lực &amp; mục tiêu nghề nghiệp.</span></p>
+
+  <div class="about-grid">
+    <div class="about-info">
+      <div class="about-name">Nguyễn Thị Thùy Trang</div>
+      <div class="about-nick"><span class="i18n-en">"Changg Nguyễn" · Born 2002</span><span class="i18n-vi">"Changg Nguyễn" · Sinh năm 2002</span></div>
+      <p class="about-preface"><span class="i18n-en">I work as a "full-stack" content person — from the idea still on paper to the finished product going live. 3 years built around two tracks: <strong>running cross-platform content</strong> (calendars, scripts, shooting &amp; editing, performance tracking at Kafi Securities, Victory Investment, House of Deera) and <strong>film/TVC production</strong> (10+ projects — from Production Assistant to Producer and Assistant Director). My strength is keeping a project on track and on schedule, whether I&rsquo;m behind the camera, writing the script, or coordinating the whole crew.</span><span class="i18n-vi">Mình là người làm content theo kiểu "full-stack" — từ lúc ý tưởng còn trên giấy đến khi sản phẩm lên sóng. 3 năm xoay quanh 2 trục: <strong>vận hành nội dung đa nền tảng</strong> (content calendar, script, quay dựng, đo hiệu suất kênh tại Kafi Securities, Victory Investment, House of Deera) và <strong>sản xuất phim/TVC</strong> (đã tham gia 10+ dự án — từ Production Assistant đến Producer, Assistant Director). Thế mạnh của mình nằm ở khả năng giữ một dự án đi đúng tiến độ dù vai trò là người cầm máy, viết kịch bản, hay người đứng sau điều phối cả đoàn.</span></p>
+
+      <div class="about-video">
+        <!-- Video giới thiệu bản thân — thay VIDEO_ID bằng ID video YouTube thật của bạn -->
+        <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Giới thiệu bản thân" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+
+      <div class="about-meta-row">
+        <div><span class="lbl">Based in</span>Ho Chi Minh City, Việt Nam</div>
+        <div><span class="lbl"><span class="i18n-en">Interests</span><span class="i18n-vi">Sở thích</span></span><span class="i18n-en">Updating soon</span><span class="i18n-vi">Đang cập nhật</span></div>
+      </div>
+
+      <div class="about-skill-block">
+        <div class="skill-title"><span class="i18n-en">Professional Skills</span><span class="i18n-vi">Năng lực chuyên môn</span></div>
+        <div class="skill-tags">
+          <span>Social Media Management</span><span>Media Production</span>
+          <span>Copywriting & Story Writing</span><span>Photography</span>
+          <span>Premiere · After Effects · CapCut</span>
+        </div>
+      </div>
+
+      <div class="about-skill-block">
+        <div class="skill-title"><span class="i18n-en">Soft Skills</span><span class="i18n-vi">Kỹ năng mềm</span></div>
+        <div class="skill-tags">
+          <span>Communication & Teamwork</span><span>Presentation</span>
+          <span>Problem Solving</span><span>Planning</span><span>MS Office</span>
+        </div>
+      </div>
+
+      <div class="about-skill-block">
+        <div class="skill-title"><span class="i18n-en">Career Goals</span><span class="i18n-vi">Mục tiêu nghề nghiệp</span></div>
+        <ul class="goal-list">
+          <li><span class="i18n-en">Tích lũy thêm kinh nghiệm Sản xuất phim & Content Creation, tham gia 5+ dự án ở vai trò Production Assistant/Content Creator</span><span class="i18n-vi">Tích lũy thêm kinh nghiệm Sản xuất phim & Content Creation, tham gia 5+ dự án ở vai trò Production Assistant/Content Creator</span></li>
+          <li><span class="i18n-en">Hướng đến trở thành Producer / Content Creator được tin tưởng, với 30+ dự án lớn nhỏ</span><span class="i18n-vi">Hướng đến trở thành Producer / Content Creator được tin tưởng, với 30+ dự án lớn nhỏ</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="about-edu">
+      <div class="edu-card">
+        <div class="edu-tag">BACHELOR'S DEGREE</div>
+        <div class="edu-school">HUTECH University</div>
+        <div class="edu-major">Main Major: Film Production · Multimedia</div>
+        <div class="edu-gpa">GPA <strong>3.06</strong> / 4.0</div>
+        <div class="edu-strength"><span class="i18n-en">Strengths: Media Pre-Production, Content</span><span class="i18n-vi">Thế mạnh: Media Pre-Production, Content</span></div>
+      </div>
+      <div class="cert-card">
+        <div class="skill-title"><span class="i18n-en">Certificates</span><span class="i18n-vi">Chứng chỉ</span></div>
+        <ul class="goal-list">
+          <li><span class="i18n-en">Advanced Information Technology Applications M3 (2023, HUTECH)</span><span class="i18n-vi">Advanced Information Technology Applications M3 (2023, HUTECH)</span></li>
+          <li><span class="i18n-en">English Proficiency B1 (2023, HUTECH)</span><span class="i18n-vi">English Proficiency B1 (2023, HUTECH)</span></li>
+          <li><span class="i18n-en">Communication and Teamwork Skills (2023, HUTECH)</span><span class="i18n-vi">Communication and Teamwork Skills (2023, HUTECH)</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stack-reel">
+<div class="reel-label">Best Experience — Selected Reels</div>
+<div class="filmstrip-row">
+
+  <div class="reveal-item">
+  <div class="frame">
+    <div class="sprockets left"><div></div><div></div><div></div><div></div><div></div></div>
+    <div class="sprockets right"><div></div><div></div><div></div><div></div><div></div></div>
+    <div class="frame-inner">
+      <div class="frame-visual"><svg viewBox="0 0 24 24" fill="none" stroke="#E8512F" stroke-width="1.5"><rect x="2" y="5" width="14" height="14" rx="1"/><path d="M16 9l5-3v12l-5-3"/></svg></div>
+      <div class="frame-tag">01 · 2025—NOW</div>
+      <div class="frame-title">Kafi Securities</div>
+      <div class="frame-role">Content Specialist</div>
+    </div>
+  </div>
+  </div>
+
+  <div class="reveal-item">
+  <div class="frame">
+    <div class="sprockets left"><div></div><div></div><div></div><div></div><div></div></div>
+    <div class="sprockets right"><div></div><div></div><div></div><div></div><div></div></div>
+    <div class="frame-inner">
+      <div class="frame-visual"><svg viewBox="0 0 24 24" fill="none" stroke="#E8512F" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <div class="frame-tag">02 · PROJECT</div>
+      <div class="frame-title">Ngọc Thẩm Jewelry</div>
+      <div class="frame-role">Project Manager</div>
+    </div>
+  </div>
+  </div>
+
+  <div class="reveal-item">
+  <div class="frame">
+    <div class="sprockets left"><div></div><div></div><div></div><div></div><div></div></div>
+    <div class="sprockets right"><div></div><div></div><div></div><div></div><div></div></div>
+    <div class="frame-inner">
+      <div class="frame-visual"><svg viewBox="0 0 24 24" fill="none" stroke="#E8512F" stroke-width="1.5"><path d="M4 19V5a2 2 0 012-2h7l5 5v11a2 2 0 01-2 2H6a2 2 0 01-2-2z"/></svg></div>
+      <div class="frame-tag">03 · 2024—2025</div>
+      <div class="frame-title">Victory Investment</div>
+      <div class="frame-role">Social Media Specialist</div>
+    </div>
+  </div>
+  </div>
+
+  <div class="reveal-item">
+  <div class="frame">
+    <div class="sprockets left"><div></div><div></div><div></div><div></div><div></div></div>
+    <div class="sprockets right"><div></div><div></div><div></div><div></div><div></div></div>
+    <div class="frame-inner">
+      <div class="frame-visual"><svg viewBox="0 0 24 24" fill="none" stroke="#E8512F" stroke-width="1.5"><path d="M5 4l14 8-14 8V4z"/></svg></div>
+      <div class="frame-tag">04 · SHORT FILM</div>
+      <div class="frame-title">Chữa Chết</div>
+      <div class="frame-role">Producer</div>
+    </div>
+  </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ===== EXPERIENCE ===== -->
+<section class="block" id="experience">
+  <div class="pin-grid">
+    <div class="pin-left">
+      <div class="block-head">
+        <span class="block-num">02</span>
+        <h2 class="block-title"><span class="i18n-en">Experience Timeline</span><span class="i18n-vi">Dòng thời gian Kinh nghiệm</span></h2>
+      </div>
+      <p class="block-desc"><span class="i18n-en">My career journey — from social content to media marketing. Click each milestone for details.</span><span class="i18n-vi">Hành trình làm việc — từ content social đến media marketing. Nhấp vào từng mốc để xem chi tiết.</span></p>
+    </div>
+    <div class="pin-right">
+    <div class="timeline">
+
+    <div class="tl-item" onclick="toggle('e1')">
+      <div class="tl-date">07/2025—Now</div>
+      <div class="tl-main"><div class="tl-org">Kafi Securities</div><div class="tl-role">Content Specialist</div></div>
+      <div class="tl-arrow" id="arrow-e1">↓</div>
+    </div>
+    <div class="tl-detail" id="e1">
+      <div class="tl-detail-inner">
+        <ul>
+          <li><span class="i18n-en">Cross-platform content planning &amp; calendar (Facebook, TikTok)</span><span class="i18n-vi">Content planning &amp; calendar đa nền tảng (Facebook, TikTok)</span></li>
+          <li><span class="i18n-en">Script writing for financial &amp; brand content</span><span class="i18n-vi">Script writing cho nội dung tài chính &amp; thương hiệu</span></li>
+          <li><span class="i18n-en">Shooting &amp; editing video for multiple platforms (Facebook, YouTube, TikTok)</span><span class="i18n-vi">Quay dựng video, edit cho đa nền tảng (Facebook, YouTube, TikTok)</span></li>
+          <li><span class="i18n-en">Tracking channel performance &amp; proposing optimizations</span><span class="i18n-vi">Theo dõi hiệu suất kênh, đề xuất tối ưu</span></li>
+        </ul>
+        <div class="carousel" data-car="e1c">
+          <div class="carousel-track" id="track-e1c">
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>IMG 01</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>IMG 02</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>IMG 03</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>IMG 04</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>IMG 05</div>
+          </div>
+          <div class="carousel-nav">
+            <div class="carousel-dots" id="dots-e1c"></div>
+            <div class="carousel-btns">
+              <button class="carousel-btn " onclick="scrollCar('e1c',-1)">←</button>
+              <button class="carousel-btn " onclick="scrollCar('e1c',1)">→</button>
+            </div>
+          </div>
+        </div>
+        <a class="drive-link" href="#" target="_blank" rel="noopener">↗ <span class="i18n-en">View campaign drive</span><span class="i18n-vi">Xem drive chiến dịch</span></a>
+      </div>
+    </div>
+
+    <div class="tl-item" onclick="toggle('e3')">
+      <div class="tl-date">7/2024—7/2025</div>
+      <div class="tl-main"><div class="tl-org">Victory Investment Consultant</div><div class="tl-role">Social Media Specialist</div></div>
+      <div class="tl-arrow" id="arrow-e3">↓</div>
+    </div>
+    <div class="tl-detail" id="e3">
+      <div class="tl-detail-inner">
+        <ul>
+          <li><span class="i18n-en">Planning TikTok &amp; YouTube content calendars by day/week/month</span><span class="i18n-vi">Lên kế hoạch &amp; content calendar TikTok, YouTube theo ngày/tuần/tháng</span></li>
+          <li><span class="i18n-en">Writing creative scripts for TikTok videos</span><span class="i18n-vi">Viết script sáng tạo cho video TikTok</span></li>
+          <li><span class="i18n-en">Tracking &amp; analyzing channel metrics, proposing improvements</span><span class="i18n-vi">Theo dõi, phân tích chỉ số kênh và đề xuất hướng cải thiện</span></li>
+          <li><span class="i18n-en">Organizing shoots: timeline, location, budget, crew</span><span class="i18n-vi">Tổ chức lịch quay: timeline, location, budget, nhân sự</span></li>
+          <li><span class="i18n-en">Filming, shooting &amp; editing video/photo content for the channel</span><span class="i18n-vi">Quay, chụp &amp; edit video/hình ảnh cho kênh</span></li>
+        </ul>
+        <div class="carousel" data-car="e3c">
+          <div class="carousel-track" id="track-e3c">
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>IMG 01</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>IMG 02</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>IMG 03</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>IMG 04</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>IMG 05</div>
+          </div>
+          <div class="carousel-nav">
+            <div class="carousel-dots" id="dots-e3c"></div>
+            <div class="carousel-btns">
+              <button class="carousel-btn " onclick="scrollCar('e3c',-1)">←</button>
+              <button class="carousel-btn " onclick="scrollCar('e3c',1)">→</button>
+            </div>
+          </div>
+        </div>
+        <a class="drive-link" href="https://www.tiktok.com/@victory.dinhcu" target="_blank" rel="noopener">↗ <span class="i18n-en">View Victory TikTok</span><span class="i18n-vi">Xem TikTok Victory</span></a>
+      </div>
+    </div>
+
+    <div class="tl-item" onclick="toggle('e5')">
+      <div class="tl-date">22/01/2024—22/04/2024</div>
+      <div class="tl-main"><div class="tl-org">Kentary</div><div class="tl-role">Media Marketing Intern</div></div>
+      <div class="tl-arrow" id="arrow-e5">↓</div>
+    </div>
+    <div class="tl-detail" id="e5">
+      <div class="tl-detail-inner">
+        <ul>
+          <li><span class="i18n-en">Producing &amp; editing short videos, TVCs, and TikTok content for products</span><span class="i18n-vi">Sản xuất &amp; edit video ngắn, TVC, content TikTok cho sản phẩm</span></li>
+          <li><span class="i18n-en">Product photography &amp; image retouching</span><span class="i18n-vi">Chụp ảnh sản phẩm &amp; retouch hình ảnh</span></li>
+          <li><span class="i18n-en">Building marketing strategy &amp; managing the marketing team</span><span class="i18n-vi">Xây dựng chiến lược marketing, quản lý marketing team</span></li>
+        </ul>
+        <div class="carousel" data-car="e5c">
+          <div class="carousel-track" id="track-e5c">
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>IMG 01</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>IMG 02</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>IMG 03</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>IMG 04</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>IMG 05</div>
+          </div>
+          <div class="carousel-nav">
+            <div class="carousel-dots" id="dots-e5c"></div>
+            <div class="carousel-btns">
+              <button class="carousel-btn " onclick="scrollCar('e5c',-1)">←</button>
+              <button class="carousel-btn " onclick="scrollCar('e5c',1)">→</button>
+            </div>
+          </div>
+        </div>
+        <a class="drive-link" href="#" target="_blank" rel="noopener">↗ <span class="i18n-en">View campaign drive</span><span class="i18n-vi">Xem drive chiến dịch</span></a>
+      </div>
+    </div>
+
+    <div class="tl-item" onclick="toggle('e4')">
+      <div class="tl-date">10/2022—10/2023</div>
+      <div class="tl-main"><div class="tl-org">House of Deera</div><div class="tl-role">Beauty Content Creator (Lemon8)</div></div>
+      <div class="tl-arrow" id="arrow-e4">↓</div>
+    </div>
+    <div class="tl-detail" id="e4">
+      <div class="tl-detail-inner">
+        <ul>
+          <li><span class="i18n-en">Building &amp; executing content strategy for a beauty channel</span><span class="i18n-vi">Xây dựng &amp; triển khai content strategy cho kênh beauty</span></li>
+          <li><span class="i18n-en">Producing professional photography for cosmetics, skincare &amp; makeup</span><span class="i18n-vi">Sản xuất ảnh chụp chuyên nghiệp cho mỹ phẩm, skincare, makeup</span></li>
+          <li><span class="i18n-en">Designing visuals/graphics for social &amp; content channels</span><span class="i18n-vi">Thiết kế hình ảnh/graphic cho social &amp; kênh nội dung</span></li>
+          <li><span class="i18n-en">Researching market insights &amp; developing new content concepts</span><span class="i18n-vi">Nghiên cứu insight thị trường, phát triển concept content mới</span></li>
+          <li><span class="i18n-en">Tracking platform trends &amp; algorithms to optimize performance</span><span class="i18n-vi">Theo dõi xu hướng nền tảng &amp; thuật toán để tối ưu hiệu suất</span></li>
+        </ul>
+        <div class="carousel" data-car="e4c">
+          <div class="carousel-track" id="track-e4c">
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>IMG 01</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>IMG 02</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>IMG 03</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>IMG 04</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>IMG 05</div>
+          </div>
+          <div class="carousel-nav">
+            <div class="carousel-dots" id="dots-e4c"></div>
+            <div class="carousel-btns">
+              <button class="carousel-btn " onclick="scrollCar('e4c',-1)">←</button>
+              <button class="carousel-btn " onclick="scrollCar('e4c',1)">→</button>
+            </div>
+          </div>
+        </div>
+        <a class="drive-link" href="https://www.lemon8-app.com/changgnguyen?region=vn" target="_blank" rel="noopener">↗ <span class="i18n-en">View Lemon8 channel</span><span class="i18n-vi">Xem kênh Lemon8</span></a>
+      </div>
+    </div>
+
+    <div class="tl-item" onclick="toggle('e7')">
+      <div class="tl-date">7/2022—10/2022</div>
+      <div class="tl-main"><div class="tl-org">Tùng BT</div><div class="tl-role">Editor</div></div>
+      <div class="tl-arrow" id="arrow-e7">↓</div>
+    </div>
+    <div class="tl-detail" id="e7">
+      <div class="tl-detail-inner">
+        <ul>
+          <li><span class="i18n-en">Editing raw footage into a finished video product</span><span class="i18n-vi">Edit &amp; dựng video từ footage thô thành sản phẩm hoàn chỉnh</span></li>
+          <li><span class="i18n-en">Adding graphics, sound effects &amp; background music</span><span class="i18n-vi">Thêm graphic, hiệu ứng âm thanh, nhạc nền</span></li>
+          <li><span class="i18n-en">Optimizing video for different platforms &amp; devices</span><span class="i18n-vi">Tối ưu video cho nhiều nền tảng &amp; thiết bị khác nhau</span></li>
+          <li><span class="i18n-en">Managing &amp; organizing video files/assets</span><span class="i18n-vi">Quản lý &amp; sắp xếp file/asset video</span></li>
+        </ul>
+        <div class="carousel" data-car="e7c">
+          <div class="carousel-track" id="track-e7c">
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>IMG 01</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>IMG 02</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>IMG 03</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>IMG 04</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>IMG 05</div>
+          </div>
+          <div class="carousel-nav">
+            <div class="carousel-dots" id="dots-e7c"></div>
+            <div class="carousel-btns">
+              <button class="carousel-btn " onclick="scrollCar('e7c',-1)">←</button>
+              <button class="carousel-btn " onclick="scrollCar('e7c',1)">→</button>
+            </div>
+          </div>
+        </div>
+        <a class="drive-link" href="https://fb.watch/nnOY59ruNw/" target="_blank" rel="noopener">↗ <span class="i18n-en">Watch clip</span><span class="i18n-vi">Xem clip</span></a>
+      </div>
+    </div>
+
+    <div class="tl-item" onclick="toggle('e6')">
+      <div class="tl-date">5/2022—10/2022</div>
+      <div class="tl-main"><div class="tl-org">Women Leaders International Networking</div><div class="tl-role">Content Intern</div></div>
+      <div class="tl-arrow" id="arrow-e6">↓</div>
+    </div>
+    <div class="tl-detail" id="e6">
+      <div class="tl-detail-inner">
+        <ul>
+          <li><span class="i18n-en">Researching, writing &amp; editing news content for leadership</span><span class="i18n-vi">Nghiên cứu, viết &amp; biên tập tin tức cho ban lãnh đạo</span></li>
+          <li><span class="i18n-en">Developing scripts for programs/events</span><span class="i18n-vi">Xây dựng kịch bản chương trình/sự kiện</span></li>
+          <li><span class="i18n-en">Designing &amp; producing graphic content for Facebook</span><span class="i18n-vi">Thiết kế &amp; sản xuất graphic content cho Facebook</span></li>
+          <li><span class="i18n-en">Managing &amp; tracking the network's social channel performance</span><span class="i18n-vi">Quản lý &amp; theo dõi hiệu suất các kênh social của network</span></li>
+        </ul>
+        <div class="carousel" data-car="e6c">
+          <div class="carousel-track" id="track-e6c">
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>IMG 01</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>IMG 02</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>IMG 03</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>IMG 04</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>IMG 05</div>
+          </div>
+          <div class="carousel-nav">
+            <div class="carousel-dots" id="dots-e6c"></div>
+            <div class="carousel-btns">
+              <button class="carousel-btn " onclick="scrollCar('e6c',-1)">←</button>
+              <button class="carousel-btn " onclick="scrollCar('e6c',1)">→</button>
+            </div>
+          </div>
+        </div>
+        <a class="drive-link" href="https://www.wlin.com.vn/wlin/business-tour-tham-quan-showroom-nupa-sport-buoi-gap-mat-dac-biet-cua-cac-thanh-vien-wlin-inspire.html" target="_blank" rel="noopener">↗ <span class="i18n-en">Read article</span><span class="i18n-vi">Đọc bài viết</span></a>
+      </div>
+    </div>
+
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECT (NEW) ===== -->
+<section class="block" id="project">
+  <div class="pin-grid">
+    <div class="pin-left">
+      <div class="block-head">
+        <span class="block-num alt">03</span>
+        <h2 class="block-title"><span class="i18n-en">Project Timeline</span><span class="i18n-vi">Dòng thời gian Dự án</span></h2>
+      </div>
+      <p class="block-desc"><span class="i18n-en">Short film &amp; TVC projects — as Producer, Script Writer, and Production Assistant.</span><span class="i18n-vi">Các dự án phim ngắn &amp; TVC — vai trò Producer, Script Writer, Production Assistant.</span></p>
+    </div>
+    <div class="pin-right">
+    <div class="timeline">
+
+    <div class="tl-item alt" onclick="toggle('p14')">
+      <div class="tl-date">7/2025—6/2026</div>
+      <div class="tl-main"><div class="tl-org">Series TikTok "Ngọc Thẩm Jewelry"</div><div class="tl-role alt">Project Manager</div></div>
+      <div class="tl-arrow" id="arrow-p14">↓</div>
+    </div>
+    <div class="tl-detail" id="p14">
+      <div class="tl-detail-inner alt">
+        <ul>
+          <li><span class="i18n-en">Managing pre-production, coordinating crew &amp; workflow, keeping the project on schedule and on budget</span><span class="i18n-vi">Quản lý tiền kỳ, điều phối nhân sự, workflow, đảm bảo tiến độ và kinh phí sản xuất dự án</span></li>
+          <li><span class="i18n-en">Working directly with the client to ensure production matched their needs and stayed on schedule throughout</span><span class="i18n-vi">Làm việc cùng khách hàng để đảm bảo sản xuất đúng nhu cầu, mong muốn, và đúng thời gian sản xuất xuyên suốt dự án</span></li>
+          <li><span class="i18n-en">Managing post-production: on schedule and to the client's requirements</span><span class="i18n-vi">Quản lý hậu kỳ: đảm bảo đúng tiến độ và đúng yêu cầu từ khách hàng</span></li>
+        </ul>
+        <div class="carousel" data-car="p14c">
+          <div class="carousel-track" id="track-p14c">
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 01</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 02</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 03</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 04</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 05</div>
+          </div>
+          <div class="carousel-nav">
+            <div class="carousel-dots" id="dots-p14c"></div>
+            <div class="carousel-btns">
+              <button class="carousel-btn alt" onclick="scrollCar('p14c',-1)">←</button>
+              <button class="carousel-btn alt" onclick="scrollCar('p14c',1)">→</button>
+            </div>
+          </div>
+        </div>
+        <a class="drive-link alt" href="#" target="_blank" rel="noopener">↗ <span class="i18n-en">View campaign drive</span><span class="i18n-vi">Xem drive chiến dịch</span></a>
+      </div>
+    </div>
+
+    <div class="tl-item alt" onclick="toggle('p4')">
+      <div class="tl-date">02/2025—03/2025</div>
+      <div class="tl-main"><div class="tl-org">TVC Neothera</div><div class="tl-role alt">Production Assistant</div></div>
+      <div class="tl-arrow" id="arrow-p4">↓</div>
+    </div>
+    <div class="tl-detail" id="p4">
+      <div class="tl-detail-inner alt">
+        <ul>
+          <li><span class="i18n-en">Planning the shoot timeline; managing costumes, casting &amp; budget logistics</span><span class="i18n-vi">Lên timeline quay, quản lý costume, casting, budget logistics</span></li>
+          <li><span class="i18n-en">Providing on-set support for the cast throughout the shoot</span><span class="i18n-vi">Hỗ trợ on-set cho diễn viên xuyên suốt buổi quay</span></li>
+          <li><span class="i18n-en">Helping the production team handle issues during the shoot</span><span class="i18n-vi">Hỗ trợ đoàn sản xuất xử lý phát sinh khi quay</span></li>
+        </ul>
+        <div class="carousel" data-car="p4c">
+          <div class="carousel-track" id="track-p4c">
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 01</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 02</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 03</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 04</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 05</div>
+          </div>
+          <div class="carousel-nav">
+            <div class="carousel-dots" id="dots-p4c"></div>
+            <div class="carousel-btns">
+              <button class="carousel-btn alt" onclick="scrollCar('p4c',-1)">←</button>
+              <button class="carousel-btn alt" onclick="scrollCar('p4c',1)">→</button>
+            </div>
+          </div>
+        </div>
+        <a class="drive-link alt" href="https://www.facebook.com/NeotheraSkincare/videos/628797779891151" target="_blank" rel="noopener">↗ <span class="i18n-en">Watch video</span><span class="i18n-vi">Xem video</span></a>
+      </div>
+    </div>
+
+    <div class="tl-item alt" onclick="toggle('p1')">
+      <div class="tl-date">10/2024—12/2024</div>
+      <div class="tl-main"><div class="tl-org">Short Series TikTok "IRC"</div><div class="tl-role alt">Production Assistant</div></div>
+      <div class="tl-arrow" id="arrow-p1">↓</div>
+    </div>
+    <div class="tl-detail" id="p1">
+      <div class="tl-detail-inner alt">
+        <ul>
+          <li><span class="i18n-en">Planning a detailed shoot timeline &amp; managing all pre-production</span><span class="i18n-vi">Lên timeline quay chi tiết, quản lý toàn bộ pre-production</span></li>
+          <li><span class="i18n-en">Providing on-set support for the cast, keeping the shoot on schedule</span><span class="i18n-vi">Hỗ trợ on-set cho diễn viên, đảm bảo tiến độ quay</span></li>
+          <li><span class="i18n-en">Handling issues throughout production</span><span class="i18n-vi">Xử lý phát sinh trong suốt quá trình sản xuất</span></li>
+        </ul>
+        <div class="carousel" data-car="p1c">
+          <div class="carousel-track" id="track-p1c">
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 01</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 02</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 03</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 04</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 05</div>
+          </div>
+          <div class="carousel-nav">
+            <div class="carousel-dots" id="dots-p1c"></div>
+            <div class="carousel-btns">
+              <button class="carousel-btn alt" onclick="scrollCar('p1c',-1)">←</button>
+              <button class="carousel-btn alt" onclick="scrollCar('p1c',1)">→</button>
+            </div>
+          </div>
+        </div>
+        <a class="drive-link alt" href="https://www.tiktok.com/@ircvietnam/video/7440416635539737876" target="_blank" rel="noopener">↗ <span class="i18n-en">Watch clip</span><span class="i18n-vi">Xem clip</span></a>
+      </div>
+    </div>
+
+    <div class="tl-item alt" onclick="toggle('p2')">
+      <div class="tl-date">06/2024—07/2024</div>
+      <div class="tl-main"><div class="tl-org">TVC The New Gym</div><div class="tl-role alt">Production Assistant</div></div>
+      <div class="tl-arrow" id="arrow-p2">↓</div>
+    </div>
+    <div class="tl-detail" id="p2">
+      <div class="tl-detail-inner alt">
+        <ul>
+          <li><span class="i18n-en">Planning the shoot timeline; managing costumes, casting &amp; budget logistics</span><span class="i18n-vi">Lên timeline quay, quản lý costume, casting, budget logistics</span></li>
+          <li><span class="i18n-en">Providing on-set support for the cast throughout the shoot</span><span class="i18n-vi">Hỗ trợ on-set cho diễn viên xuyên suốt buổi quay</span></li>
+          <li><span class="i18n-en">Helping the production team handle issues during the shoot</span><span class="i18n-vi">Hỗ trợ đoàn sản xuất xử lý phát sinh khi quay</span></li>
+        </ul>
+        <div class="carousel" data-car="p2c">
+          <div class="carousel-track" id="track-p2c">
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 01</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 02</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 03</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 04</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 05</div>
+          </div>
+          <div class="carousel-nav">
+            <div class="carousel-dots" id="dots-p2c"></div>
+            <div class="carousel-btns">
+              <button class="carousel-btn alt" onclick="scrollCar('p2c',-1)">←</button>
+              <button class="carousel-btn alt" onclick="scrollCar('p2c',1)">→</button>
+            </div>
+          </div>
+        </div>
+        <a class="drive-link alt" href="https://youtu.be/4l0Sxzilw8o" target="_blank" rel="noopener">↗ <span class="i18n-en">Watch video</span><span class="i18n-vi">Xem video</span></a>
+      </div>
+    </div>
+
+    <div class="tl-item alt" onclick="toggle('p3')">
+      <div class="tl-date">04/2024—26/06/2024</div>
+      <div class="tl-main"><div class="tl-org">Short Film "Trên Đỉnh Đầu"</div><div class="tl-role alt">Production Assistant</div></div>
+      <div class="tl-arrow" id="arrow-p3">↓</div>
+    </div>
+    <div class="tl-detail" id="p3">
+      <div class="tl-detail-inner alt">
+        <ul>
+          <li><span class="i18n-en">Pre-production: budget, casting, location, wardrobe, crew</span><span class="i18n-vi">Pre-production: budget, casting, location, wardrobe, crew</span></li>
+          <li><span class="i18n-en">Full-time on-set support, handling issues as they arise</span><span class="i18n-vi">Hỗ trợ on-set toàn thời gian, xử lý sự cố phát sinh</span></li>
+          <li><span class="i18n-en">Caring for the cast: wardrobe, makeup, catering, rest breaks</span><span class="i18n-vi">Chăm sóc diễn viên: wardrobe, makeup, catering, nghỉ ngơi</span></li>
+        </ul>
+        <div class="carousel" data-car="p3c">
+          <div class="carousel-track" id="track-p3c">
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 01</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 02</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 03</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 04</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 05</div>
+          </div>
+          <div class="carousel-nav">
+            <div class="carousel-dots" id="dots-p3c"></div>
+            <div class="carousel-btns">
+              <button class="carousel-btn alt" onclick="scrollCar('p3c',-1)">←</button>
+              <button class="carousel-btn alt" onclick="scrollCar('p3c',1)">→</button>
+            </div>
+          </div>
+        </div>
+        <a class="drive-link alt" href="https://drive.google.com/file/d/1eyqXdt6qQCf15R4AVxWzKyZMb_UGSFYh/view?usp=drive_link" target="_blank" rel="noopener">↗ <span class="i18n-en">View drive</span><span class="i18n-vi">Xem drive</span></a>
+      </div>
+    </div>
+
+    <div class="tl-item alt" onclick="toggle('p5')">
+      <div class="tl-date">05/2024</div>
+      <div class="tl-main"><div class="tl-org">Short Film "Câu Vọng"</div><div class="tl-role alt">Production Assistant</div></div>
+      <div class="tl-arrow" id="arrow-p5">↓</div>
+    </div>
+    <div class="tl-detail" id="p5">
+      <div class="tl-detail-inner alt">
+        <ul>
+          <li><span class="i18n-en">Preparing pre-production: budget, casting, wardrobe, timeline, crew</span><span class="i18n-vi">Chuẩn bị pre-production: budget, casting, wardrobe, timeline, crew</span></li>
+          <li><span class="i18n-en">Supporting the production team throughout the shoot</span><span class="i18n-vi">Hỗ trợ đoàn sản xuất trong suốt quá trình quay</span></li>
+          <li><span class="i18n-en">Logging footage, shoot progress &amp; director's notes for post-production</span><span class="i18n-vi">Ghi chép footage, tiến độ quay &amp; note của đạo diễn cho hậu kỳ</span></li>
+        </ul>
+        <div class="carousel" data-car="p5c">
+          <div class="carousel-track" id="track-p5c">
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 01</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 02</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 03</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 04</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 05</div>
+          </div>
+          <div class="carousel-nav">
+            <div class="carousel-dots" id="dots-p5c"></div>
+            <div class="carousel-btns">
+              <button class="carousel-btn alt" onclick="scrollCar('p5c',-1)">←</button>
+              <button class="carousel-btn alt" onclick="scrollCar('p5c',1)">→</button>
+            </div>
+          </div>
+        </div>
+        <a class="drive-link alt" href="https://youtu.be/cmKXtughTPE" target="_blank" rel="noopener">↗ <span class="i18n-en">Watch video</span><span class="i18n-vi">Xem video</span></a>
+      </div>
+    </div>
+
+    <div class="tl-item alt" onclick="toggle('p6')">
+      <div class="tl-date">7/2023—28/1/2024</div>
+      <div class="tl-main"><div class="tl-org">Short Film "Thực"</div><div class="tl-role alt">Producer, Behind The Scene</div></div>
+      <div class="tl-arrow" id="arrow-p6">↓</div>
+    </div>
+    <div class="tl-detail" id="p6">
+      <div class="tl-detail-inner alt">
+        <ul>
+          <li><span class="i18n-en">Preparing &amp; distributing daily call sheets</span><span class="i18n-vi">Lập &amp; gửi call sheet hằng ngày</span></li>
+          <li><span class="i18n-en">Casting &amp; managing actors and extras</span><span class="i18n-vi">Tuyển &amp; quản lý diễn viên, quần chúng</span></li>
+          <li><span class="i18n-en">Supporting the director on-set, managing catering &amp; location</span><span class="i18n-vi">Hỗ trợ đạo diễn on-set, quản lý catering &amp; location</span></li>
+        </ul>
+        <div class="carousel" data-car="p6c">
+          <div class="carousel-track" id="track-p6c">
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 01</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 02</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 03</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 04</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 05</div>
+          </div>
+          <div class="carousel-nav">
+            <div class="carousel-dots" id="dots-p6c"></div>
+            <div class="carousel-btns">
+              <button class="carousel-btn alt" onclick="scrollCar('p6c',-1)">←</button>
+              <button class="carousel-btn alt" onclick="scrollCar('p6c',1)">→</button>
+            </div>
+          </div>
+        </div>
+        <a class="drive-link alt" href="https://www.youtube.com/watch?v=PVonqvdKnzc" target="_blank" rel="noopener">↗ <span class="i18n-en">Watch video</span><span class="i18n-vi">Xem video</span></a>
+      </div>
+    </div>
+
+    <div class="tl-item alt" onclick="toggle('p7')">
+      <div class="tl-date">12/2023—1/2024</div>
+      <div class="tl-main"><div class="tl-org">Bona Media</div><div class="tl-role alt">Assistant Director</div></div>
+      <div class="tl-arrow" id="arrow-p7">↓</div>
+    </div>
+    <div class="tl-detail" id="p7">
+      <div class="tl-detail-inner alt">
+        <ul>
+          <li><span class="i18n-en">Providing full on-set support for the director</span><span class="i18n-vi">Hỗ trợ đạo diễn toàn diện trên set</span></li>
+          <li><span class="i18n-en">Managing cast &amp; crew bookings and schedules</span><span class="i18n-vi">Quản lý booking &amp; lịch trình diễn viên, crew</span></li>
+          <li><span class="i18n-en">Preparing &amp; distributing daily call sheets and production timelines</span><span class="i18n-vi">Lập &amp; phân phối call sheet, timeline sản xuất hằng ngày</span></li>
+        </ul>
+        <div class="carousel" data-car="p7c">
+          <div class="carousel-track" id="track-p7c">
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 01</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 02</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 03</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 04</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 05</div>
+          </div>
+          <div class="carousel-nav">
+            <div class="carousel-dots" id="dots-p7c"></div>
+            <div class="carousel-btns">
+              <button class="carousel-btn alt" onclick="scrollCar('p7c',-1)">←</button>
+              <button class="carousel-btn alt" onclick="scrollCar('p7c',1)">→</button>
+            </div>
+          </div>
+        </div>
+        <a class="drive-link alt" href="https://www.youtube.com/@BabyDollTVTiengViet" target="_blank" rel="noopener">↗ <span class="i18n-en">View channel</span><span class="i18n-vi">Xem kênh</span></a>
+      </div>
+    </div>
+
+    <div class="tl-item alt" onclick="toggle('p8')">
+      <div class="tl-date">27/11—29/11/2023</div>
+      <div class="tl-main"><div class="tl-org">Short Film "Chuộc"</div><div class="tl-role alt">Production Assistant, BTS, Runner</div></div>
+      <div class="tl-arrow" id="arrow-p8">↓</div>
+    </div>
+    <div class="tl-detail" id="p8">
+      <div class="tl-detail-inner alt">
+        <ul>
+          <li><span class="i18n-en">Documenting the crew's activities &amp; interactions on set</span><span class="i18n-vi">Ghi lại hình ảnh hoạt động &amp; tương tác của đoàn phim</span></li>
+          <li><span class="i18n-en">Providing on-set support to keep production running smoothly</span><span class="i18n-vi">Hỗ trợ on-set để đảm bảo sản xuất diễn ra trơn tru</span></li>
+          <li><span class="i18n-en">🏆 Award: Top 10 HUGFIA (HUTECH Graduation Film Award)</span><span class="i18n-vi">🏆 Award: Top 10 HUGFIA (HUTECH Graduation Film Award)</span></li>
+        </ul>
+        <div class="carousel" data-car="p8c">
+          <div class="carousel-track" id="track-p8c">
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 01</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 02</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 03</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 04</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 05</div>
+          </div>
+          <div class="carousel-nav">
+            <div class="carousel-dots" id="dots-p8c"></div>
+            <div class="carousel-btns">
+              <button class="carousel-btn alt" onclick="scrollCar('p8c',-1)">←</button>
+              <button class="carousel-btn alt" onclick="scrollCar('p8c',1)">→</button>
+            </div>
+          </div>
+        </div>
+        <a class="drive-link alt" href="https://www.youtube.com/watch?v=a5M-D0n5H-A" target="_blank" rel="noopener">↗ <span class="i18n-en">Watch video</span><span class="i18n-vi">Xem video</span></a>
+      </div>
+    </div>
+
+    <div class="tl-item alt" onclick="toggle('p9')">
+      <div class="tl-date">25/11/2023</div>
+      <div class="tl-main"><div class="tl-org">TVC Greenfeed</div><div class="tl-role alt">Production Assistant</div></div>
+      <div class="tl-arrow" id="arrow-p9">↓</div>
+    </div>
+    <div class="tl-detail" id="p9">
+      <div class="tl-detail-inner alt">
+        <ul>
+          <li><span class="i18n-en">Preparing &amp; distributing daily call sheets</span><span class="i18n-vi">Lập &amp; phân phối call sheet hằng ngày</span></li>
+          <li><span class="i18n-en">Casting &amp; managing actors and extras</span><span class="i18n-vi">Tuyển &amp; quản lý diễn viên, quần chúng</span></li>
+          <li><span class="i18n-en">Supporting the Producer &amp; PA Lead with on-set operations</span><span class="i18n-vi">Hỗ trợ Producer &amp; PA Leader trong vận hành on-set</span></li>
+          <li><span class="i18n-en">Setting up &amp; maintaining the set design</span><span class="i18n-vi">Setup &amp; duy trì set design</span></li>
+        </ul>
+        <div class="carousel" data-car="p9c">
+          <div class="carousel-track" id="track-p9c">
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 01</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 02</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 03</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 04</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 05</div>
+          </div>
+          <div class="carousel-nav">
+            <div class="carousel-dots" id="dots-p9c"></div>
+            <div class="carousel-btns">
+              <button class="carousel-btn alt" onclick="scrollCar('p9c',-1)">←</button>
+              <button class="carousel-btn alt" onclick="scrollCar('p9c',1)">→</button>
+            </div>
+          </div>
+        </div>
+        <a class="drive-link alt" href="https://www.youtube.com/watch?v=2KTnTb8G8AY" target="_blank" rel="noopener">↗ <span class="i18n-en">Watch video</span><span class="i18n-vi">Xem video</span></a>
+      </div>
+    </div>
+
+    <div class="tl-item alt" onclick="toggle('p10')">
+      <div class="tl-date">07/2023—12/2023</div>
+      <div class="tl-main"><div class="tl-org">Short Film "Chữa Chết"</div><div class="tl-role alt">Producer</div></div>
+      <div class="tl-arrow" id="arrow-p10">↓</div>
+    </div>
+    <div class="tl-detail" id="p10">
+      <div class="tl-detail-inner alt">
+        <ul>
+          <li><span class="i18n-en">Leading pre-production planning for the entire project</span><span class="i18n-vi">Lead pre-production planning cho toàn dự án</span></li>
+          <li><span class="i18n-en">Managing budget, casting, vendors &amp; location coordination</span><span class="i18n-vi">Lập budget, casting, vendor &amp; location coordination</span></li>
+          <li><span class="i18n-en">Managing crew &amp; financial resources for production</span><span class="i18n-vi">Quản lý nhân sự &amp; nguồn lực tài chính cho sản xuất</span></li>
+        </ul>
+        <div class="carousel" data-car="p10c">
+          <div class="carousel-track" id="track-p10c">
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 01</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 02</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 03</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 04</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 05</div>
+          </div>
+          <div class="carousel-nav">
+            <div class="carousel-dots" id="dots-p10c"></div>
+            <div class="carousel-btns">
+              <button class="carousel-btn alt" onclick="scrollCar('p10c',-1)">←</button>
+              <button class="carousel-btn alt" onclick="scrollCar('p10c',1)">→</button>
+            </div>
+          </div>
+        </div>
+        <a class="drive-link alt" href="https://drive.google.com/file/d/1y3ds0YhfjJ4zgxffW_36WHqzbg1bVCE0/view?usp=drive_link" target="_blank" rel="noopener">↗ <span class="i18n-en">View drive</span><span class="i18n-vi">Xem drive</span></a>
+      </div>
+    </div>
+
+    <div class="tl-item alt" onclick="toggle('p11')">
+      <div class="tl-date">03/2023—05/2023</div>
+      <div class="tl-main"><div class="tl-org">Short Film "Nơi Em Tìm Thấy Anh"</div><div class="tl-role alt">Script Writer, Producer, BTS</div></div>
+      <div class="tl-arrow" id="arrow-p11">↓</div>
+    </div>
+    <div class="tl-detail" id="p11">
+      <div class="tl-detail-inner alt">
+        <ul>
+          <li><span class="i18n-en">Leading pre-production: developing the script &amp; planning the project</span><span class="i18n-vi">Phụ trách pre-production: phát triển kịch bản &amp; lập kế hoạch dự án</span></li>
+          <li><span class="i18n-en">Writing &amp; finalizing the script</span><span class="i18n-vi">Viết &amp; hoàn thiện kịch bản</span></li>
+          <li><span class="i18n-en">Building partnerships &amp; fundraising for the project</span><span class="i18n-vi">Xây dựng đối tác, fundraising cho dự án</span></li>
+        </ul>
+        <div class="carousel" data-car="p11c">
+          <div class="carousel-track" id="track-p11c">
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 01</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 02</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 03</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 04</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 05</div>
+          </div>
+          <div class="carousel-nav">
+            <div class="carousel-dots" id="dots-p11c"></div>
+            <div class="carousel-btns">
+              <button class="carousel-btn alt" onclick="scrollCar('p11c',-1)">←</button>
+              <button class="carousel-btn alt" onclick="scrollCar('p11c',1)">→</button>
+            </div>
+          </div>
+        </div>
+        <a class="drive-link alt" href="https://fb.watch/o386uwQvKz/" target="_blank" rel="noopener">↗ <span class="i18n-en">Watch video</span><span class="i18n-vi">Xem video</span></a>
+      </div>
+    </div>
+
+    <div class="tl-item alt" onclick="toggle('p12')">
+      <div class="tl-date">03/2023—05/2023</div>
+      <div class="tl-main"><div class="tl-org">Short Film "Má Bảy Của Tôi"</div><div class="tl-role alt">Behind The Scene, Set Support</div></div>
+      <div class="tl-arrow" id="arrow-p12">↓</div>
+    </div>
+    <div class="tl-detail" id="p12">
+      <div class="tl-detail-inner alt">
+        <ul>
+          <li><span class="i18n-en">Handling logistics for the director, cast &amp; crew during the shoot</span><span class="i18n-vi">Hỗ trợ logistics &amp; hậu cần cho đạo diễn, diễn viên, crew khi quay</span></li>
+          <li><span class="i18n-en">Capturing high-quality behind-the-scenes footage</span><span class="i18n-vi">Ghi lại hình ảnh behind-the-scene chất lượng cao</span></li>
+        </ul>
+        <div class="carousel" data-car="p12c">
+          <div class="carousel-track" id="track-p12c">
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 01</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 02</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 03</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 04</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 05</div>
+          </div>
+          <div class="carousel-nav">
+            <div class="carousel-dots" id="dots-p12c"></div>
+            <div class="carousel-btns">
+              <button class="carousel-btn alt" onclick="scrollCar('p12c',-1)">←</button>
+              <button class="carousel-btn alt" onclick="scrollCar('p12c',1)">→</button>
+            </div>
+          </div>
+        </div>
+        <a class="drive-link alt" href="https://www.youtube.com/watch?v=0pHAfruSbkQ" target="_blank" rel="noopener">↗ <span class="i18n-en">Watch video</span><span class="i18n-vi">Xem video</span></a>
+      </div>
+    </div>
+
+    <div class="tl-item alt" onclick="toggle('p13')">
+      <div class="tl-date">03/2022—05/2022</div>
+      <div class="tl-main"><div class="tl-org">Short Film "Tôi Ghét Ba"</div><div class="tl-role alt">Assistant Director, BTS</div></div>
+      <div class="tl-arrow" id="arrow-p13">↓</div>
+    </div>
+    <div class="tl-detail" id="p13">
+      <div class="tl-detail-inner alt">
+        <ul>
+          <li><span class="i18n-en">Ensuring comfort for the director, cast &amp; crew throughout the shoot</span><span class="i18n-vi">Đảm bảo sự thoải mái cho đạo diễn, diễn viên, crew trong suốt quá trình quay</span></li>
+          <li><span class="i18n-en">Building time &amp; resource management skills while supporting the director</span><span class="i18n-vi">Rèn kỹ năng quản lý thời gian &amp; nguồn lực, hỗ trợ đạo diễn</span></li>
+          <li><span class="i18n-en">Capturing behind-the-scenes footage for media use</span><span class="i18n-vi">Ghi lại hình ảnh behind-the-scene phục vụ truyền thông</span></li>
+        </ul>
+        <div class="carousel" data-car="p13c">
+          <div class="carousel-track" id="track-p13c">
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 01</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 02</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 03</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 04</div>
+            <div class="carousel-slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>CLIP 05</div>
+          </div>
+          <div class="carousel-nav">
+            <div class="carousel-dots" id="dots-p13c"></div>
+            <div class="carousel-btns">
+              <button class="carousel-btn alt" onclick="scrollCar('p13c',-1)">←</button>
+              <button class="carousel-btn alt" onclick="scrollCar('p13c',1)">→</button>
+            </div>
+          </div>
+        </div>
+        <a class="drive-link alt" href="https://fb.watch/o3849ihxVw/" target="_blank" rel="noopener">↗ <span class="i18n-en">Watch video</span><span class="i18n-vi">Xem video</span></a>
+      </div>
+    </div>
+
+  
+    
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="block contact-block" id="contact">
+  <div class="block-head">
+    <span class="block-num">04</span>
+    <h2 class="block-title"><span class="i18n-en">Contact</span><span class="i18n-vi">Liên hệ</span></h2>
+  </div>
+  <div class="contact-title reveal-item">Let's make something <em>worth watching.</em></div>
+  <div class="contact-row reveal-item" style="transition-delay:.12s">
+    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=trangnguyn123@gmail.com" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 5h18v14H3z"/><path d="M3 6l9 7 9-7"/></svg>
+      trangnguyn123@gmail.com
+    </a>
+    <a href="https://www.linkedin.com/in/changg-nguyen/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.76 0-5 2.24-5 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5v-14c0-2.76-2.24-5-5-5zm-11 19h-3v-9h3v9zm-1.5-10.3c-1 0-1.7-.7-1.7-1.6s.7-1.6 1.7-1.6c1 0 1.7.7 1.7 1.6s-.7 1.6-1.7 1.6zm13.5 10.3h-3v-4.8c0-1.2-.4-2-1.5-2-.8 0-1.3.5-1.5 1-.1.2-.1.5-.1.8v5h-3s.1-8.1 0-9h3v1.3c.4-.6 1.1-1.4 2.7-1.4 2 0 3.4 1.3 3.4 4v5.1z"/></svg>
+      LinkedIn
+    </a>
+    <a href="#">Based in Ho Chi Minh City, VN</a>
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 Changg Nguyễn</div>
+  <div>Content Creator · HCMC</div>
+</footer>
+
+<!-- Lightbox: xem ảnh to khi click vào slide carousel -->
+<div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLightbox()">
+  <div class="lightbox-content" id="lightbox-content">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  </div>
+</div>
+
+<script>
+function toggle(id){
+  const el = document.getElementById(id);
+  const arrow = document.getElementById('arrow-' + id);
+  const isOpen = el.classList.contains('open');
+  document.querySelectorAll('.tl-detail.open').forEach(d => d.classList.remove('open'));
+  document.querySelectorAll('.tl-arrow').forEach(a => a.textContent = '↓');
+  if(!isOpen){
+    el.classList.add('open');
+    arrow.textContent = '↑';
+    setTimeout(() => initCarousels(el), 50);
+  }
+}
+
+function initCarousels(scope){
+  scope.querySelectorAll('.carousel').forEach(car => {
+    const id = car.dataset.car;
+    const track = document.getElementById('track-' + id);
+    const dotsWrap = document.getElementById('dots-' + id);
+    if(!track || dotsWrap.dataset.init) return;
+    dotsWrap.dataset.init = '1';
+    const slides = track.children.length;
+    const isAlt = car.closest('.tl-detail-inner.alt') !== null;
+    for(let i=0;i<slides;i++){
+      const d = document.createElement('span');
+      if(i===0) d.classList.add('active');
+      if(isAlt) d.classList.add('alt');
+      dotsWrap.appendChild(d);
+    }
+    track.addEventListener('scroll', () => {
+      const idx = Math.round(track.scrollLeft / (track.children[0].offsetWidth + 14));
+      [...dotsWrap.children].forEach((d,i) => d.classList.toggle('active', i===idx));
+      updateCoverflow(track);
+    });
+    // Click vào slide -> mở lightbox xem to
+    [...track.children].forEach(slide => {
+      slide.addEventListener('click', () => openLightbox(slide));
+    });
+    updateCoverflow(track); // tính scale ngay khi carousel vừa mở, không cần đợi cuộn
+  });
+}
+
+/* ===== EFFECT D: COVERFLOW =====
+   Ảnh càng gần tâm khung carousel thì scale/opacity càng cao (to & rõ), càng xa tâm thì nhỏ & mờ dần.
+   Tính bằng getBoundingClientRect nên không cần biết trước số lượng/độ rộng slide. */
+function updateCoverflow(track){
+  const trackRect = track.getBoundingClientRect();
+  const centerX = trackRect.left + trackRect.width / 2;
+  [...track.children].forEach(slide => {
+    const r = slide.getBoundingClientRect();
+    const slideCenter = r.left + r.width / 2;
+    const dist = Math.abs(centerX - slideCenter);
+    const maxDist = trackRect.width / 2 + r.width / 2;
+    const ratio = Math.max(0, 1 - dist / maxDist); // 1 = đang ở tâm, 0 = đã ra hẳn ngoài rìa
+    slide.style.transform = `scale(${(0.82 + ratio * 0.18).toFixed(3)})`;
+    slide.style.opacity = (0.55 + ratio * 0.45).toFixed(3);
+  });
+}
+
+/* ===== LIGHTBOX: xem ảnh to khi click slide =====
+   Hiện tại slide là placeholder (icon + label); khi bạn thay bằng <img> thật,
+   hàm này tự động clone đúng nội dung đó (ảnh thật) ra lightbox, không cần sửa gì thêm. */
+function openLightbox(slide){
+  const content = document.getElementById('lightbox-content');
+  content.innerHTML = '<button class="lightbox-close" onclick="closeLightbox()">✕</button>' + slide.innerHTML;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('open');
+}
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeLightbox(); });
+
+/* ===== SONG NGỮ: chuyển đổi EN/VI =====
+   English là mặc định (set sẵn khi tải trang). Bấm VI -> thêm class "lang-vi" vào body,
+   CSS sẽ tự ẩn/hiện đúng span tương ứng — không cần render lại nội dung. */
+function setLang(lang){
+  document.body.classList.toggle('lang-vi', lang === 'vi');
+  document.documentElement.lang = lang;
+  document.getElementById('lang-btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('lang-btn-vi').classList.toggle('active', lang === 'vi');
+}
+
+function scrollCar(id, dir){
+  const track = document.getElementById('track-' + id);
+  const slideWidth = track.children[0].offsetWidth + 14;
+  track.scrollBy({left: dir * slideWidth, behavior:'smooth'});
+}
+
+/* ===== SCROLL-REACTIVE BACKGROUND LOGIC =====
+   - rAF throttle: chỉ tính toán 1 lần mỗi animation frame, dù scroll event bắn liên tục -> mượt & nhẹ CPU.
+   - Parallax: orb-1 đi chậm hơn scroll, orb-2 đi ngược hướng nhẹ, orb-3 đi nhanh hơn -> tạo cảm giác có chiều sâu.
+   - Fade theo section: dùng IntersectionObserver (rẻ hơn nhiều so với tính toán vị trí mỗi section bằng scroll)
+     để biết section nào đang hiển thị, từ đó set độ "đậm" màu nền tương ứng (cam ở Home/Contact, xanh ở Experience/Project). */
+const root = document.documentElement;
+let ticking = false;
+
+function applyParallax(){
+  const y = window.scrollY;
+  root.style.setProperty('--y1', (y * 0.12) + 'px');   // orb-1: trôi chậm
+  root.style.setProperty('--y2', (y * -0.08) + 'px');  // orb-2: trôi ngược, chậm hơn nữa
+  root.style.setProperty('--y3', (y * 0.18) + 'px');   // orb-3: trôi nhanh nhất (gần "camera" hơn)
+
+  // Header: chuyển từ trong suốt sang có nền ngay khi rời khỏi đầu trang
+  document.querySelector('header').classList.toggle('scrolled', y > 40);
+
+  ticking = false;
+}
+
+window.addEventListener('scroll', () => {
+  if(!ticking){ requestAnimationFrame(applyParallax); ticking = true; }
+}, {passive:true});
+applyParallax(); // chạy ngay khi load, tránh orb "nhảy" vị trí lần cuộn đầu tiên
+
+// Đổi tông màu nền theo section đang xem (accent cam vs accent2 xanh)
+const sectionTint = {
+  'hero':   {op1:.35, op2:.18, op3:.12},
+  'experience': {op1:.18, op2:.32, op3:.22},
+  'project':    {op1:.22, op2:.3,  op3:.28},
+  'contact':    {op1:.32, op2:.2,  op3:.16},
+};
+function setTint(t){
+  root.style.setProperty('--op1', t.op1);
+  root.style.setProperty('--op2', t.op2);
+  root.style.setProperty('--op3', t.op3);
+}
+const sections = [document.querySelector('.hero'), ...document.querySelectorAll('section.block')];
+sections.forEach(sec => {
+  if(!sec) return;
+  const key = sec.id || 'hero';
+  if(!sectionTint[key]) return;
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => { if(entry.isIntersecting) setTint(sectionTint[key]); });
+  }, {threshold:0.4}); // section phải chiếm >=40% viewport mới được tính là "đang xem"
+  observer.observe(sec);
+});
+setTint(sectionTint.hero); // tông màu mặc định khi mới load
+
+/* ===== EFFECT B: REVEAL-ON-SCROLL =====
+   Quan sát 2 nhóm: 4 khung Best Experience (.reveal-item) và từng dòng timeline (.tl-item).
+   threshold .25 = phần tử lộ ra ~25% là đã tính "đang xem", không cần đợi full hiện hết mới chạy. */
+const revealEls = document.querySelectorAll('.reveal-item, .tl-item');
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in-view'); });
+}, {threshold:.25});
+revealEls.forEach(el => revealObs.observe(el));
+
+</script>
+
+</body>
+</html>
